@@ -1,35 +1,86 @@
-# SOS Patas — Frontend (React + Vite)
+# SOS Patas
 
-Interface web do sistema SOS Patas. Consome a API REST do backend Spring Boot (`gestaoanimal`).
+Sistema web de gestão para abrigos e grupos de proteção animal, desenvolvido no curso de Análise e
+Desenvolvimento de Sistemas do IFBA.
 
-## Como executar
+O sistema junta em um só lugar os animais resgatados, a saúde de cada um, as adoções, as doações, os voluntários
+e as ocorrências de maus-tratos ou abandono. A equipe do abrigo usa o sistema no dia a dia, e qualquer pessoa
+pode criar uma conta para conhecer os animais, pedir uma adoção, doar, ser voluntária ou denunciar um caso.
 
-Requisitos: **Node.js 20.19+ ou 22.12+** e o backend rodando em `http://localhost:8080`.
+O projeto tem duas partes, cada uma no seu repositório:
+
+| Parte | Repositório | Tecnologias |
+|---|---|---|
+| Frontend (este) | SOS Patas Frontend | React 19, Vite 8, React Router 7 |
+| Backend (API REST) | SOS_Patas_Web (`gestaoanimal`) | Java 21, Spring Boot 3.5, Spring Security, JPA, PostgreSQL (Supabase) |
+
+## Perfis de usuário
+
+| Perfil | Quem é | O que faz |
+|---|---|---|
+| Administrador | responsável pelo abrigo | tudo: animais, saúde, pessoas, adoções, doações, necessidades, ocorrências, usuários e perfis, voluntários e logs |
+| Voluntário | pessoa aprovada pelo administrador | vê animais e ocorrências, assume e atualiza a ocorrência atribuída a ele, edita seus dados |
+| Pessoa comum | quem cria a conta pela tela "Criar conta" | vê os animais disponíveis, pede adoção, doa, registra ocorrência, pede para ser voluntária |
+
+Quando o administrador aprova o pedido de voluntariado de uma pessoa comum, o perfil dela muda sozinho para
+Voluntário.
+
+## Funcionalidades
+
+- Login com e-mail e senha; cadastro da própria pessoa ("Criar conta").
+- Animais com foto (até 2 MB), filtros e status; histórico de saúde de cada animal.
+- Adoção: a pessoa clica em "Quero adotar" e acompanha o pedido; o administrador analisa, conclui ou recusa.
+  Quando uma adoção é concluída, os outros pedidos para o mesmo animal são recusados automaticamente.
+- Doações: o administrador cadastra as necessidades do abrigo e as orientações; a pessoa avisa a doação e a
+  equipe confirma quando recebe.
+- Ocorrências: a pessoa denuncia (tipo, espécie do animal, urgência e endereço) e acompanha; o voluntário atende.
+- Voluntariado: pedido com motivação, aprovação ou recusa pelo administrador.
+- Endereço preenchido sozinho ao digitar o CEP (ViaCEP); máscaras de CPF, telefone e CEP.
+- Painel inicial com números e atalhos de acordo com o perfil; log de auditoria.
+
+## Como executar no computador
+
+Primeiro suba o backend (veja o README do `gestaoanimal`). Ele roda em `http://localhost:8080`.
+
+Requisito do frontend: **Node.js 20.19+ ou 22.12+**.
 
 ```bash
 npm install      # só na primeira vez
 npm run dev      # abre em http://localhost:5173
 ```
 
-A URL do backend fica no arquivo `.env`:
+A URL do backend fica no arquivo `.env` (modelo em `.env.example`):
 
 ```
 VITE_API_URL=http://localhost:8080
 ```
 
-O backend já libera o CORS para `http://localhost:5173`. Se mudar a porta do frontend, configure a variável
-`CORS_ORIGINS` no backend.
+**Login do administrador:** `admin` e a senha definida em `ADMIN_SENHA` no backend (padrão `admin123`).
+As outras pessoas entram com o **e-mail** cadastrado.
 
-**Login:** `admin` / `admin123` (ou a senha definida em `ADMIN_SENHA` no backend).
-Voluntários entram com o **CPF** e a senha `voluntario123` (criada quando a solicitação é aprovada).
+## Como publicar (deploy)
+
+A Vercel hospeda só o frontend; o backend Java fica no Render (com o `Dockerfile` do `gestaoanimal`) e o banco
+continua no Supabase.
+
+1. **Backend no Render:** New › Web Service › repositório do backend › runtime **Docker**. Em *Environment*,
+   cadastre `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` e `ADMIN_SENHA`. Copie a URL gerada.
+2. **Frontend na Vercel:** Add New › Project › este repositório. Em *Environment Variables*, crie
+   `VITE_API_URL` com a URL do Render. Copie a URL do site.
+3. **CORS:** no Render, crie `CORS_ORIGINS` com a URL da Vercel (sem barra no final).
+
+O arquivo `vercel.json` manda todas as rotas para o `index.html`. Sem ele, atualizar a página em `/animais`, por
+exemplo, daria erro 404.
+
+No plano gratuito do Render a API "dorme" depois de 15 minutos sem uso, e a primeira requisição depois disso
+demora cerca de um minuto.
 
 ## Como funciona a autenticação
 
 O backend usa **HTTP Basic**. No login, o React chama `POST /api/auth/login`, que confere a senha e devolve o
-usuário com a lista de `permissoes`. As credenciais ficam no `sessionStorage` (apagado ao fechar a aba), ou no `localStorage` se a pessoa marcar
-"Lembrar meu acesso". O
-`services/api.js` envia o cabeçalho `Authorization` em todas as requisições. Se o backend responder 401
-(senha trocada, usuário desativado), o sistema volta para a tela de login.
+usuário com a lista de `permissoes`. As credenciais ficam no `sessionStorage` (apagado ao fechar a aba), ou no
+`localStorage` se a pessoa marcar "Lembrar meu acesso". O `services/api.js` envia o cabeçalho `Authorization` em
+todas as requisições. Se o backend responder 401, o sistema volta para a tela de login.
 
 O menu e as rotas são montados a partir das permissões (`routes/menuItens.js`). Isso só esconde o que o usuário
 não pode usar: **quem bloqueia de verdade é o backend**.
@@ -38,80 +89,59 @@ não pode usar: **quem bloqueia de verdade é o backend**.
 
 ```
 src/
-├── assets/            imagens (patinha.svg)
-├── components/        componentes reutilizáveis, cada um com seu CSS
-│   ├── Layout/        Sidebar + Header + conteúdo da página
-│   ├── Header/  Sidebar/  Button/  Input/  Modal/  Table/
-│   ├── Pagination/    usa a resposta paginada do Spring Data
-│   ├── StatusBadge/   etiqueta colorida de status
-│   ├── Mensagem/  Carregando/  CardEstatistica/  Icone/
-│   ├── Topo/  Filtros/  Abas/  Confirmacao/
-│   ├── CampoBusca/    busca uma pessoa ou animal pelo nome (para formulários)
-│   ├── BuscaCep/      preenche o endereço pelo CEP (ViaCEP, via backend)
-├── contexts/          AuthContext.jsx (usuário logado e permissões)
-├── pages/             uma pasta por tela
-├── routes/            AppRoutes.jsx, RotaPrivada.jsx, menuItens.js
-├── services/          api.js (fetch + login + erros) e um service por módulo do backend
-├── hooks/             useAtraso.js (espera a pessoa parar de digitar)
-├── utils/             rotulos.js (texto dos enums), formatacao.js (datas e dinheiro), permissoes.js
+├── assets/        imagens
+├── components/    componentes reutilizáveis (Layout, Sidebar, Header, Table, Modal, Pagination,
+│                  Filtros, CamposEndereco, BuscaCep, FotoAnimal, ...), cada um com seu CSS
+├── contexts/      AuthContext.jsx (usuário logado e permissões)
+├── pages/         uma pasta por tela
+├── routes/        AppRoutes.jsx, RotaPrivada.jsx, menuItens.js
+├── services/      api.js (fetch, login e erros) e um service por módulo do backend
+├── hooks/         useAtraso.js (espera a pessoa parar de digitar)
+├── utils/         rotulos.js, formatacao.js, permissoes.js
 ├── App.jsx  main.jsx  index.css
 ```
-
-## Tratamento de erros
-
-O `api.js` transforma as respostas de erro do backend em mensagens para o usuário:
-
-| Situação | O que aparece |
-|---|---|
-| Backend desligado / sem conexão | "Não foi possível conectar ao servidor..." |
-| 400 com erros de campo | a mensagem de cada campo embaixo do campo (`erro.campos`) |
-| 401 | volta para o login |
-| 403, 404, 409 | a mensagem enviada pelo backend |
-| 500 | "Erro no servidor. Tente novamente mais tarde." (nunca mostra detalhe técnico) |
 
 ## Telas
 
 | Tela | O que faz | Quem vê |
 |---|---|---|
-| Login | entrar com login e senha, opção "Lembrar meu acesso" | todos |
-| Início | indicadores do backend (`/api/dashboard`) e atalhos | todos (cada um vê os seus números) |
-| Animais | lista paginada, busca por nome, filtro por status, cadastro, edição, exclusão | `VISUALIZAR_ANIMAL` |
-| Pessoas | lista paginada, cadastro com busca de CEP, edição, desativação | `VISUALIZAR_PESSOA` |
-| Adoções | abrir adoção, mudar status (concluir / recusar com motivo) | `VISUALIZAR_ADOCAO` |
-| Doações | filtro por tipo e período; valor ou quantidade conforme o tipo | `GERENCIAR_DOACAO` |
-| Ocorrências | abas Todas / Minhas, "Assumir" atendimento, voluntário atualiza só a atribuída a ele | `VISUALIZAR_OCORRENCIA` |
-| Registros de saúde | histórico por animal, próxima dose em destaque (7 dias / vencida) | `VISUALIZAR_REGISTRO_SAUDE` |
-| Voluntariado | administrador aprova/recusa; voluntário vê as próprias solicitações | `APROVAR_VOLUNTARIO` ou `VISUALIZAR_PROPRIA_SOLICITACAO` |
-| Usuários e perfis | usuários (ativos/todos) e perfis com as permissões marcadas | `GERENCIAR_USUARIO` |
-| Logs de auditoria | só leitura, busca por ação e período | `VISUALIZAR_LOG_AUDITORIA` |
-| Meus dados | dados pessoais, conta e troca de senha | todos (salvar exige `EDITAR_PROPRIOS_DADOS`) |
+| Login | entrar com e-mail e senha, "Lembrar meu acesso" e link "Criar conta" | todos |
+| Criar conta | a pessoa se cadastra e entra como Pessoa comum | público |
+| Início | números do painel e atalhos | todos |
+| Meus dados | dados pessoais, endereço e troca de senha | todos |
+| Animais | cadastro com foto, busca, filtro por status | administrador (voluntário só consulta) |
+| Registros de saúde | histórico por animal, próxima dose em destaque | administrador |
+| Pessoas | cadastro com máscaras e endereço pelo CEP | administrador |
+| Adoções | abrir adoção, mudar status, recusar com motivo | administrador |
+| Doações | filtros por tipo, período e status; confirmar recebimento | administrador |
+| Necessidades | necessidades e orientações que aparecem em "Como doar" | administrador |
+| Ocorrências | abas Todas / Minhas, "Assumir" atendimento | administrador e voluntário |
+| Voluntariado | aprovar/recusar pedidos ou pedir para ser voluntário | todos |
+| Usuários e perfis | contas e permissões de cada perfil | administrador |
+| Logs de auditoria | só leitura, busca por ação e período | administrador |
+| Animais para adoção | cards com foto, filtros de espécie, porte e sexo, "Quero adotar" | pessoa comum |
+| Minhas adoções | andamento dos próprios pedidos | pessoa comum |
+| Como doar | necessidades, orientações e "Suas doações" | pessoa comum |
+| Registrar ocorrência | denúncia e acompanhamento das próprias ocorrências | pessoa comum |
 
-Todas as listas usam **10 itens por página** (paginação do backend). Quando um filtro está ativo, a tela usa o
-endpoint filtrado do backend, que devolve uma lista sem paginação, e mostra quantos registros foram encontrados.
+As tabelas mostram **5 itens por página** e os cards de adoção, 8.
 
-Regras que ficam **só no backend** (o frontend apenas esconde ou desabilita o botão): não desativar o próprio
-usuário, não alterar nem excluir o próprio perfil, voluntário só atualiza a ocorrência atribuída a ele.
+**Foto do animal:** a API exige login para devolver a imagem, e o `<img>` não envia o cabeçalho
+`Authorization`. Por isso o componente `FotoAnimal` baixa a foto com `fetch` e mostra por um endereço temporário
+(`URL.createObjectURL`).
 
-## Andamento
+## Tratamento de erros
 
-| Etapa | Situação |
+| Situação | O que aparece |
 |---|---|
-| 1. Análise | concluída |
-| 2. Configuração (Vite, pastas, `.env`) | concluída |
-| 3. Estrutura visual (layout, Sidebar, Header, componentes) | concluída |
-| 4. Comunicação com o backend (`api.js` e services) | concluída |
-| 5. Autenticação e permissões (login, sessão, menu e rotas por perfil) | concluída |
-| 6. Funcionalidades (todas as telas acima) | concluída |
-| 7. Paginação, formulários, modais e mensagens | concluída |
-| 8. Testes e ajustes | concluída |
+| Backend desligado ou sem conexão | "Não foi possível conectar ao servidor..." |
+| 400 com erros de campo | a mensagem de cada campo embaixo dele |
+| 401 | volta para o login |
+| 403, 404, 409 | a mensagem enviada pelo backend |
+| 500 | "Erro no servidor. Tente novamente mais tarde." |
 
-## Testes feitos
+## Documentação
 
-- `npm run build` sem erros.
-- Teste no navegador (Chrome) de todas as telas com os dois perfis, simulando as respostas do backend:
-  paginação, filtros, cadastro e edição, mensagens de erro de validação vindas do backend, "Assumir"
-  ocorrência, aprovar voluntário, criar perfil com permissões, trocar senha, menu e rotas por perfil.
-- Tela de celular (390 px): sem rolagem lateral; tabelas viram cartões e o menu vira gaveta.
-
-Para testar com o backend de verdade: suba o `gestaoanimal`, rode `npm run dev` e entre com `admin` e a senha
-definida em `ADMIN_SENHA` (padrão `admin123`).
+- Documento descritivo do projeto (requisitos, regras de negócio, arquitetura e modelo de dados).
+- Diagrama de classes (`Diagrama_de_classes_SOS_Patas.drawio`).
+- README do backend: endpoints, padrão de erros, paginação e coleção do Postman.
