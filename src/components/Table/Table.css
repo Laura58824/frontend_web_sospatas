@@ -1,0 +1,104 @@
+.tabela-container {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borda-linha);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.tabela thead th {
+  background: var(--azul-claro);
+  color: var(--azul);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #d5e6df;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela tbody tr:hover td {
+  background: #fbfaf7;
+}
+
+.tabela th.coluna-acoes {
+  text-align: center;
+}
+
+.tabela-acoes {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: nowrap; /* botões sempre na mesma linha */
+}
+
+/* Texto principal + texto pequeno embaixo (ex: nome e CPF) */
+.celula-dupla {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.celula-dupla strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.celula-dupla span {
+  font-size: 12px;
+  color: #6b6b6b;
+}
+
+.tabela-vazia {
+  padding: 32px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* No celular cada linha vira um "cartão" com o nome da coluna ao lado do valor */
+@media (max-width: 700px) {
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tr {
+    display: block;
+    border-bottom: 2px solid var(--borda);
+    padding: 6px 0;
+  }
+
+  .tabela td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border: none;
+    padding: 6px 12px;
+  }
+
+  .tabela td::before {
+    content: attr(data-titulo);
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  .tabela-acoes {
+    justify-content: flex-end;
+  }
+}

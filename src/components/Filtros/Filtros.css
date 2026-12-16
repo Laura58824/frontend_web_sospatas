@@ -1,0 +1,20 @@
+.filtros {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px;
+}
+
+/* cada campo ocupa o espaço que sobrar; o primeiro (busca) fica maior */
+.filtros .campo {
+  flex: 1 1 180px;
+  margin-bottom: 0;
+}
+
+.filtros .campo:first-child {
+  flex: 2 1 240px;
+}

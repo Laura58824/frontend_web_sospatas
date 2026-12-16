@@ -1,0 +1,67 @@
+.card-estatistica {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+}
+
+.card-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.card-titulo {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.card-valor {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.card-descricao {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.card-verde {
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+.card-azul {
+  background: #e5eef7;
+  color: var(--azul);
+}
+
+.card-amarelo {
+  background: #fdf3d8;
+  color: #8a5f00;
+}
+
+.card-laranja {
+  background: #f8e9e2;
+  color: #a3542f;
+}
+
+.card-vermelho {
+  background: var(--erro-claro);
+  color: var(--erro);
+}

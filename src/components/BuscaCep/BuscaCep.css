@@ -1,0 +1,27 @@
+.busca-cep {
+  display: flex;
+  gap: 8px;
+}
+
+.busca-cep input {
+  flex: 1;
+  min-width: 0;
+}
+
+.busca-cep button {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--borda-campo);
+  background: var(--branco);
+  color: var(--azul);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.busca-cep button:disabled {
+  color: #9a9a9a;
+  cursor: not-allowed;
+}

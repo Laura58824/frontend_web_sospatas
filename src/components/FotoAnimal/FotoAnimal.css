@@ -1,0 +1,39 @@
+.foto-animal {
+  background: var(--azul-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.foto-animal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* sem foto: patinha pequena no meio */
+.foto-animal img.foto-animal-vazia {
+  width: 36%;
+  height: 36%;
+  object-fit: contain;
+  opacity: 0.45;
+}
+
+.foto-animal-mini {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.foto-animal-medio {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+}
+
+.foto-animal-cartao {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}

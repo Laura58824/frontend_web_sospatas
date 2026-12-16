@@ -1,0 +1,134 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.campo-obrigatorio {
+  color: var(--erro);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  height: 44px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+  background: var(--branco);
+  color: var(--texto);
+  width: 100%;
+}
+
+.campo textarea {
+  height: auto;
+  padding: 10px 14px;
+  resize: vertical;
+}
+
+.campo input[readonly] {
+  background: #f1f1f1;
+  color: var(--texto-suave);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #8a93a3;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--azul-claro);
+  border-color: var(--azul);
+}
+
+.campo-com-erro input,
+.campo-com-erro select,
+.campo-com-erro textarea {
+  border-color: var(--erro);
+}
+
+.campo-erro {
+  color: var(--erro);
+  font-size: 13px;
+}
+
+.campo-ajuda {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+/* ---------- Select (filtros e formulários) ---------- */
+/* Tira a seta padrão do navegador e desenha a nossa, com espaço da borda */
+.campo select {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232c5f8a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.campo select:disabled {
+  background-color: #f1f1f1;
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+
+/* Navegadores novos (Chrome/Edge 135+) deixam arredondar a lista que abre.
+   Nos outros, a lista continua a padrão do sistema. */
+@supports (appearance: base-select) {
+  .campo select,
+  .campo select::picker(select) {
+    appearance: base-select;
+  }
+
+  .campo select {
+    display: flex;
+    align-items: center;
+  }
+
+  /* já usamos a seta do background-image */
+  .campo select::picker-icon {
+    display: none;
+  }
+
+  .campo select::picker(select) {
+    border: 1px solid var(--borda-campo);
+    border-radius: 12px;
+    padding: 6px;
+    margin-top: 6px;
+    background: var(--branco);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .campo select option {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--texto);
+  }
+
+  .campo select option:hover,
+  .campo select option:focus {
+    background: var(--azul-claro);
+    color: var(--azul);
+  }
+
+  .campo select option:checked {
+    font-weight: 600;
+    color: var(--azul);
+  }
+
+  .campo select option::checkmark {
+    display: none;
+  }
+}

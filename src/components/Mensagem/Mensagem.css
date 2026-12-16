@@ -1,0 +1,34 @@
+.mensagem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border-left: 4px solid;
+}
+
+.mensagem-sucesso {
+  background: var(--sucesso-claro);
+  color: var(--sucesso);
+}
+
+.mensagem-erro {
+  background: var(--erro-claro);
+  color: var(--erro);
+}
+
+.mensagem-info {
+  background: var(--info-claro);
+  color: var(--info);
+}
+
+.mensagem-fechar {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}

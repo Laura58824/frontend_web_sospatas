@@ -1,0 +1,43 @@
+.status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-verde {
+  background: #e4f4ea;
+  color: #22663f;
+}
+
+.status-azul {
+  background: #e5eef7;
+  color: #2c5f8a;
+}
+
+.status-amarelo {
+  background: #fdf3d8;
+  color: #7a5400;
+}
+
+.status-laranja {
+  background: #f8e9e2;
+  color: #9a4a26;
+}
+
+.status-roxo {
+  background: #ece8f5;
+  color: #5b4a8a;
+}
+
+.status-vermelho {
+  background: #fbe9e6;
+  color: #a23a29;
+}
+
+.status-cinza {
+  background: #eeeeee;
+  color: #555555;
+}

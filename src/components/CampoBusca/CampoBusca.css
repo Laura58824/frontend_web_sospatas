@@ -1,0 +1,65 @@
+.campo-busca {
+  position: relative;
+}
+
+.campo-busca-lista {
+  list-style: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--branco);
+  border: 1px solid var(--borda-campo);
+  border-radius: 10px;
+  margin-top: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.campo-busca-lista button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.campo-busca-lista button:hover {
+  background: var(--azul-claro);
+}
+
+.campo-busca-lista small {
+  color: var(--texto-suave);
+}
+
+.campo-busca-info {
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.campo-busca-escolhido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 8px 0 14px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 10px;
+  background: var(--azul-claro);
+  font-weight: 600;
+}
+
+.campo-busca-escolhido button {
+  background: none;
+  border: none;
+  color: var(--azul);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 8px;
+}

@@ -1,0 +1,35 @@
+.paginacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.paginacao-info {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.paginacao-botoes {
+  display: flex;
+  gap: 8px;
+}
+
+.paginacao-botoes button {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--borda-campo);
+  background: var(--branco);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+.paginacao-botoes button:disabled {
+  border-color: var(--borda);
+  color: #9a9a9a;
+  cursor: not-allowed;
+}
