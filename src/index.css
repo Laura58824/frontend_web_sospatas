@@ -1,0 +1,217 @@
+/* ===== Estilos globais do SOS Patas (visual aprovado no mockup) =====
+   Azul: menu e destaques | Verde: botões de ação | Cinza claro: fundo das telas */
+:root {
+  --azul: #2c5f8a;
+  --azul-escuro: #234c6f;
+  --azul-claro: #e3f2ff;
+  --azul-avatar: #b8c8d6;
+  --verde: #2f6f5e;
+  --verde-escuro: #24574a;
+  --verde-claro: #e3f0ec;
+  --verde-login: #0e8a5c;
+  --fundo: #f7f7f7;
+  --branco: #ffffff;
+  --texto: #2b2b2b;
+  --texto-suave: #5f5f5f;
+  --borda: #e6e0d6;
+  --borda-linha: #eee8df;
+  --borda-campo: #ddd6cc;
+  --erro: #a23a29;
+  --erro-claro: #fbe9e6;
+  --sucesso: #22663f;
+  --sucesso-claro: #e4f4ea;
+  --aviso: #7a5400;
+  --aviso-claro: #fdf3d8;
+  --raio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--azul);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Caixa branca usada para agrupar conteúdo (formulários, cartões) */
+.caixa {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+}
+
+/* Observação pequena embaixo das tabelas */
+.observacao {
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin-top: -8px;
+}
+
+/* Conteúdo das páginas: blocos empilhados com espaço entre eles */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Grade de campos dos formulários: 2 colunas no computador, 1 no celular */
+.form-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.form-grade .inteiro {
+  grid-column: 1 / -1;
+}
+
+.form-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .form-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Lista de detalhes (modal "ver") */
+.detalhes {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 18px;
+  font-size: 15px;
+}
+
+.detalhes dt {
+  color: var(--texto-suave);
+}
+
+.detalhes dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+/* Linha com vários campos dentro do formulário (ex.: Rua + Número) */
+.form-linha {
+  display: grid;
+  gap: 0 16px;
+}
+
+.form-linha-rua {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+}
+
+.form-linha-cidade {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 110px;
+}
+
+@media (max-width: 700px) {
+  .form-linha-rua,
+  .form-linha-cidade {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Foto no formulário de animal */
+.form-foto {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.form-foto-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-foto-botoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.form-foto-escolher {
+  position: relative;
+  cursor: pointer;
+}
+
+/* o input de arquivo fica escondido; o clique vai no rótulo que parece botão */
+.form-foto-escolher input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .form-foto {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Célula de tabela com uma foto pequena ao lado do texto */
+.celula-com-foto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Foto no topo do modal de detalhes */
+.detalhe-foto {
+  max-width: 320px;
+  margin: 0 auto 16px;
+}
+
+/* Caixa de marcar com texto ao lado (perfis, necessidade urgente) */
+.perfil-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.perfil-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--azul);
+}
+
