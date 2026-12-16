@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.DS_Store
+.vscode
+.idea
+
+# configuração local (o modelo está no .env.example)
+.env
