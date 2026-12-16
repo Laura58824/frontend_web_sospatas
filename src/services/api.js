@@ -74,7 +74,8 @@ function criarErro(status, mensagemBackend, camposBackend) {
 
 // comoArquivo = true: devolve a resposta como Blob (usado para baixar a foto do animal)
 async function requisicao(metodo, caminho, corpo, comoArquivo = false) {
-  const opcoes = { method: metodo, headers: {} }
+  // ngrok-skip-browser-warning: o ngrok gratuito mostra uma página de aviso antes da API; esse cabeçalho pula o aviso
+  const opcoes = { method: metodo, headers: { 'ngrok-skip-browser-warning': 'true' } }
 
   const auth = lerGuardado('auth')
   if (auth) {
