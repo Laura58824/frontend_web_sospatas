@@ -1,0 +1,24 @@
+.meus-dados-grade {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.meus-dados-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.meus-dados-titulo {
+  font-size: 17px;
+  margin: 0 0 16px;
+  color: var(--azul);
+}
+
+@media (max-width: 900px) {
+  .meus-dados-grade {
+    grid-template-columns: 1fr;
+  }
+}

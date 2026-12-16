@@ -1,0 +1,215 @@
+.login-pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Lado azul com a marca e a frase */
+.login-painel {
+  flex: 1 1 420px;
+  background: var(--azul);
+  color: var(--branco);
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.login-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.login-marca-circulo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--branco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-marca-circulo img {
+  width: 26px;
+  height: 26px;
+}
+
+.login-frase {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: auto 0; /* centraliza a frase na altura do painel */
+}
+
+.login-frase h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.login-frase p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d9ebe5;
+}
+
+/* Lado do formulário */
+.login-lado-form {
+  flex: 1 1 420px;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.login-conteudo {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-titulo {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.login-subtitulo {
+  color: var(--texto-suave);
+}
+
+.login-cartao {
+  background: var(--branco);
+  border: 1px solid #e6e6e6;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.login-cartao .mensagem {
+  margin-bottom: 0;
+}
+
+.login-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-campo label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.login-campo input {
+  height: 48px;
+  border: 1px solid #d5dbe5;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+.login-campo input::placeholder {
+  color: #8a93a3;
+}
+
+.login-campo input:focus {
+  outline: 2px solid #cdeee0;
+  border-color: var(--verde-login);
+}
+
+.login-campo.com-erro input {
+  border-color: var(--erro);
+}
+
+.login-lembrar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.login-lembrar input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--verde-login);
+}
+
+.login-botao {
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: var(--verde-login);
+  color: var(--branco);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-botao:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-ajuda {
+  text-align: center;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.login-ajuda strong {
+  color: var(--verde-login);
+}
+
+@media (max-width: 700px) {
+  .login-painel {
+    padding: 32px 24px;
+    gap: 24px;
+  }
+
+  .login-frase h1 {
+    font-size: 28px;
+  }
+}
+
+.login-criar-conta {
+  text-align: center;
+  font-size: 15px;
+  padding-top: 16px;
+  border-top: 1px solid #ececec;
+}
+
+.login-criar-conta a,
+.login-ajuda a {
+  color: var(--verde-login);
+  font-weight: 600;
+}
+
+/* Criar conta tem mais campos: um pouco menos de espaço entre eles */
+.cadastro-cartao {
+  gap: 16px;
+}
+
+.login-campo .campo-obrigatorio {
+  color: var(--erro);
+}
+
+/* link com cara de botão (tela "conta criada") */
+.login-botao-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

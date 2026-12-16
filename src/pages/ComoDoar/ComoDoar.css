@@ -1,0 +1,103 @@
+.doar-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.doar-titulo {
+  font-size: 17px;
+  color: var(--azul);
+  margin: 0 0 16px;
+}
+
+.doar-vazio {
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+.doar-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doar-item {
+  border: 1px solid var(--borda-linha);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+/* necessidade urgente ganha uma faixa vermelha na esquerda */
+.doar-urgente {
+  border-left: 4px solid var(--erro);
+}
+
+.doar-item-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doar-etiquetas {
+  display: flex;
+  gap: 6px;
+}
+
+.doar-item p {
+  margin: 6px 0 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.doar-orientacao + .doar-orientacao {
+  border-top: 1px solid var(--borda-linha);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.doar-orientacao h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.doar-orientacao p {
+  margin: 0;
+  white-space: pre-line; /* mantém as quebras de linha que o admin digitou */
+  font-size: 14px;
+}
+
+.doar-item-acao {
+  margin-top: 8px;
+}
+
+.doar-minhas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.doar-minhas .doar-titulo {
+  margin: 0;
+}
+
+.doar-para {
+  margin-top: 0;
+}
+
+.doar-aviso {
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin: 0 0 8px;
+}
+
+@media (max-width: 900px) {
+  .doar-grade {
+    grid-template-columns: 1fr;
+  }
+}

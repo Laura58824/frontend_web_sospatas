@@ -1,0 +1,90 @@
+.adotar-grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adotar-cartao {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.adotar-corpo {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.adotar-corpo h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.adotar-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.adotar-dados {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 13px;
+  flex: 1; /* empurra o botão para o fim do cartão */
+  align-content: start;
+}
+
+.adotar-dados dt {
+  color: var(--texto-suave);
+}
+
+.adotar-dados dd {
+  margin: 0;
+}
+
+.adotar-cartao .btn {
+  height: 38px;
+  font-size: 14px;
+}
+
+.adotar-vazio {
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 32px;
+}
+
+.adotar-explicacao {
+  margin-top: 0;
+  color: var(--texto-suave);
+}
+
+.adotar-sucesso a {
+  font-weight: 600;
+  color: inherit;
+}
+
+@media (max-width: 1200px) {
+  .adotar-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .adotar-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .adotar-grade {
+    grid-template-columns: 1fr;
+  }
+}
